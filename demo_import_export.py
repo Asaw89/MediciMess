@@ -21,16 +21,16 @@ def demo_export():
     print("="*70)
     print("DEMO: EXPORTING TRANSACTIONS")
     print("="*70)
-    
+
     # Create a ledger with sample transactions
     ledger = Ledger("Export Demo Bank")
-    
+
     # Create accounts
     cash = ledger.create_account("Cash", AccountType.ASSET)
     revenue = ledger.create_account("Service Revenue", AccountType.REVENUE)
     expenses = ledger.create_account("Operating Expenses", AccountType.EXPENSE)
     capital = ledger.create_account("Owner's Capital", AccountType.EQUITY)
-    
+
     # Add some transactions
     print("\nRecording sample transactions...")
     ledger.record_transaction(
@@ -39,21 +39,21 @@ def demo_export():
         TransactionEntry(cash, Decimal("10000.00")),
         TransactionEntry(capital, Decimal("10000.00"))
     )
-    
+
     ledger.record_transaction(
         date(2024, 1, 15),
         "Service revenue received",
         TransactionEntry(cash, Decimal("1500.00")),
         TransactionEntry(revenue, Decimal("1500.00"))
     )
-    
+
     ledger.record_transaction(
         date(2024, 1, 30),
         "Operating expenses paid",
         TransactionEntry(expenses, Decimal("500.00")),
         TransactionEntry(cash, Decimal("-500.00"))
     )
-    
+
     # Export to CSV
     print("\n" + "-"*70)
     csv_count = ledger.export_transactions_to_csv("exported_transactions.csv")

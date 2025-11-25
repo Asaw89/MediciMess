@@ -33,8 +33,16 @@ from datetime import date, datetime
 from enum import Enum, auto
 from typing import List, Tuple, Dict, Optional
 from dataclasses import dataclass, field
+import panda as pd
 import csv
 import json
+
+df = pd.read_csv('medici_transactions.csv')
+df.info()
+df.describe()
+df.head()
+df.tail()
+
 
 
 class AccountType(Enum):
